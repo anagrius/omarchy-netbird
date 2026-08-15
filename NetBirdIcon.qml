@@ -17,8 +17,6 @@ Item {
   implicitWidth: iconSize
   implicitHeight: iconSize
 
-  // Official NetBird silhouette, filled with the bar foreground like the
-  // other Omarchy marks. Content lives around y 70–442 in the 512 viewBox.
   readonly property real view: 512
   readonly property real contentTop: 70
   readonly property real contentHeight: 372

@@ -22,7 +22,7 @@ omarchy plugin remove anagrius.netbird
 
 ## Features
 
-- Live connected/disconnected state with the official NetBird mark
+- Live connected/disconnected state
 - Left-click panel and right-click toggle
 - Device identity, NetBird IP, active profile, peer and relay health
 - Profile switching
@@ -66,13 +66,6 @@ omarchy plugin remove anagrius.netbird
 omarchy bar set anagrius.netbird refreshIntervalSec 10
 omarchy bar set anagrius.netbird adminUrl 'https://app.netbird.io/peers'
 ```
-
-## Icon
-
-Renders the official NetBird bird as a monochrome bar mark, colored with the
-theme foreground like the other Omarchy icons. Dimmed with a slash when
-disconnected, and a warning badge when login or management/signal health
-needs attention.
 
 ## License
 
