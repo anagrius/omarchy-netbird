@@ -1,5 +1,5 @@
 import QtQuick
-import QtQuick.Effects
+import QtQuick.Shapes
 import qs.Commons
 import qs.Ui
 
@@ -17,25 +17,40 @@ Item {
   implicitWidth: iconSize
   implicitHeight: iconSize
 
-  Image {
-    id: mark
-    anchors.centerIn: parent
-    width: root.iconSize
-    height: root.iconSize
-    source: Qt.resolvedUrl("assets/netbird.svg")
-    fillMode: Image.PreserveAspectFit
-    sourceSize.width: Math.round(width * Screen.devicePixelRatio)
-    sourceSize.height: Math.round(height * Screen.devicePixelRatio)
-    visible: false
-    layer.enabled: true
-  }
+  readonly property real view: 512
+  readonly property real contentTop: 70
+  readonly property real contentHeight: 372
+  readonly property real pad: iconSize * 0.04
+  readonly property real markScale: (iconSize - pad * 2) / view
 
-  MultiEffect {
-    anchors.fill: mark
-    source: mark
-    colorization: 1.0
-    colorizationColor: root.color
+  Shape {
+    width: root.view
+    height: root.view
+    x: (root.width - width * root.markScale) / 2
+    y: (root.height - root.contentHeight * root.markScale) / 2 - root.contentTop * root.markScale
+    transformOrigin: Item.TopLeft
+    scale: root.markScale
+    antialiasing: true
+    preferredRendererType: Shape.CurveRenderer
     opacity: root.crossed ? 0.5 : 1.0
+
+    ShapePath {
+      fillColor: root.color
+      strokeColor: "transparent"
+      strokeWidth: 0
+      PathSvg {
+        path: "M512 69.9H363.9c-61.8 5.7-92.5 41.3-104.1 59.3l-5.2 9.1c-.4.8-.6 1.3-.6 1.3l-.1-.1-.8 1.3C144.5 88.1 0 126.9 0 126.9l162 171.8-82.9 143.4h218l71.6-123.8v-.2z"
+      }
+    }
+
+    ShapePath {
+      fillColor: root.color
+      strokeColor: "transparent"
+      strokeWidth: 0
+      PathSvg {
+        path: "m253.1 140.8-91.2 157.9 135.2 143.4 71.6-124c-11.3-96.9-58.5-149.7-115.6-177.3"
+      }
+    }
   }
 
   Rectangle {
