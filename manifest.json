@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "anagrius.netbird",
+  "name": "NetBird",
+  "version": "1.0.0",
+  "author": "Thomas Anagrius",
+  "license": "MIT",
+  "description": "Native NetBird status, profiles, network resources, peers, health, DNS, and quick actions for the Omarchy bar.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "NetBird",
+    "description": "Toggle NetBird, switch profiles and networks, inspect peers and service health, and copy connection details.",
+    "category": "Network",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "refreshIntervalSec": 15,
+      "adminUrl": "https://app.netbird.io/peers"
+    },
+    "schema": [
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Refresh interval (seconds)",
+        "min": 5,
+        "max": 3600,
+        "step": 5,
+        "defaultValue": 15
+      },
+      {
+        "key": "adminUrl",
+        "type": "string",
+        "label": "Admin console URL",
+        "defaultValue": "https://app.netbird.io/peers"
+      }
+    ]
+  }
+}
