@@ -69,9 +69,10 @@ omarchy bar set anagrius.netbird adminUrl 'https://app.netbird.io/peers'
 
 ## Icon
 
-Renders the official NetBird bird as a theme-aware bar mark: branded orange
-when connected, dimmed with a slash when disconnected, and a warning badge
-when login or management/signal health needs attention.
+Renders the official NetBird bird as a monochrome bar mark, colored with the
+theme foreground like the other Omarchy icons. Dimmed with a slash when
+disconnected, and a warning badge when login or management/signal health
+needs attention.
 
 ## License
 

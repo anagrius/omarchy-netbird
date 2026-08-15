@@ -11,16 +11,14 @@ Item {
   property color badgeColor: Color.urgent
   property bool crossed: false
   property bool warning: false
-  property bool branded: true
 
   width: iconSize
   height: iconSize
   implicitWidth: iconSize
   implicitHeight: iconSize
 
-  // Official NetBird mark (512×512 viewBox, content ~y 70–442).
-  readonly property color bodyColor: branded ? "#f68330" : root.color
-  readonly property color wingColor: branded ? "#f35e32" : Qt.darker(root.color, 1.18)
+  // Official NetBird silhouette, filled with the bar foreground like the
+  // other Omarchy marks. Content lives around y 70–442 in the 512 viewBox.
   readonly property real view: 512
   readonly property real contentTop: 70
   readonly property real contentHeight: 372
@@ -46,7 +44,7 @@ Item {
       layer.smooth: true
 
       ShapePath {
-        fillColor: root.bodyColor
+        fillColor: root.color
         strokeColor: "transparent"
         strokeWidth: 0
         PathSvg {
@@ -55,7 +53,7 @@ Item {
       }
 
       ShapePath {
-        fillColor: root.wingColor
+        fillColor: root.color
         strokeColor: "transparent"
         strokeWidth: 0
         PathSvg {
